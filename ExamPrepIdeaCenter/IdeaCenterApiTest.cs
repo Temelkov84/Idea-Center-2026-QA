@@ -17,9 +17,9 @@ namespace ExamPrepIdeaCenter
     {
         private RestClient client;
 
+        private const string StaticToken = "";
         private static string lastCreatedIdeaId;
         private const string BaseUrl = "http://144.91.123.158:82";
-        private const string StaticToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJKd3RTZXJ2aWNlQWNjZXNzVG9rZW4iLCJqdGkiOiJhN2ZhMTM3MS04NzI0LTQ3ZDktOTBmYS0wYzMzOTE3Zjc5MjQiLCJpYXQiOiIwNC8xNi8yMDI2IDIyOjI4OjU4IiwiVXNlcklkIjoiNjBhNDUwZjUtZDNjYy00M2M0LTUzYmQtMDhkZTc2YTJkM2VjIiwiRW1haWwiOiJUZXN0RXhhbTFAdGVzdC5jb20iLCJVc2VyTmFtZSI6IlRlc3RFeGFtMSIsImV4cCI6MTc3NjQwMDEzOCwiaXNzIjoiSWRlYUNlbnRlcl9BcHBfU29mdFVuaSIsImF1ZCI6IklkZWFDZW50ZXJfV2ViQVBJX1NvZnRVbmkifQ.mgmUla3SSfSk0XKMPfoeAKUFmF88Uwry2RPTlI36izs";
         private const string LoginEmail = "TestExam1@test.com";
         private const string LognPassword = "Test123";
 
@@ -55,7 +55,7 @@ namespace ExamPrepIdeaCenter
             if (response.StatusCode == HttpStatusCode.OK)
             {
                 var content = JsonSerializer.Deserialize<JsonElement>(response.Content);
-                var token = content.GetProperty("token").GetString();
+                var token = content.GetProperty("accessToken").GetString();
 
                 if (string.IsNullOrWhiteSpace(token))
                 {
